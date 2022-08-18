@@ -1,0 +1,177 @@
+= 회원 관리 애플리케이션
+:sectnums:
+:toc: left
+:toclevels: 4
+:toc-title:Table of Contents
+:source-highlighter: prettiefy
+
+Oh Woo Joo
+
+v1.0.0, 2022.08.17
+
+[source,bash]
+----
+$ curl 'http://localhost:8080/v1/members?page=1&size=10' -i -X GET \
+    -H 'Accept: application/json'
+----
+[source,http,options="nowrap"]
+
+----
+GET /v1/members?page=1&size=10 HTTP/1.1
+Accept: application/json
+Host: localhost:8080
+
+----
+
+Content-Length: 747
+
+{
+  "data" : [ {
+    "memberId" : 1,
+    "name" : "김코딩",
+    "password" : "s4goodbye!",
+    "sex" : "M",
+    "companyName" : "프로젝트 스테이츠",
+    "companyType" : 5,
+    "companyLocation" : 1
+  }, {
+    "memberId" : 2,
+    "name" : "이코딩",
+    "password" : "s5goodbye!",
+    "sex" : "W",
+    "companyName" : "프로젝트 스테이크",
+    "companyType" : 3,
+    "companyLocation" : 1
+  }, {
+    "memberId" : 3,
+    "name" : "박코딩",
+    "password" : "s6goodbye!",
+    "sex" : "W",
+    "companyName" : "프로젝트 스테이크",
+    "companyType" : 3,
+    "companyLocation" : 3
+  } ],
+  "pageInfo" : {
+    "page" : 1,
+    "size" : 10,
+    "totalElements" : 3,
+    "totalPages" : 1
+  }
+}
+----
+
+[source,bash]
+----
+$ http GET 'http://localhost:8080/v1/members?page=1&size=10' \
+    'Accept:application/json'
+----
+
+[source,options="nowrap"]
+----
+
+----
+
+|===
+|Parameter|Description
+
+|`+page+`
+|Page 번호
+
+|`+size+`
+|Page Size
+
+|===
+
+[source,options="nowrap"]
+----
+{
+  "data" : [ {
+    "memberId" : 1,
+    "name" : "김코딩",
+    "password" : "s4goodbye!",
+    "sex" : "M",
+    "companyName" : "프로젝트 스테이츠",
+    "companyType" : 5,
+    "companyLocation" : 1
+  }, {
+    "memberId" : 2,
+    "name" : "이코딩",
+    "password" : "s5goodbye!",
+    "sex" : "W",
+    "companyName" : "프로젝트 스테이크",
+    "companyType" : 3,
+    "companyLocation" : 1
+  }, {
+    "memberId" : 3,
+    "name" : "박코딩",
+    "password" : "s6goodbye!",
+    "sex" : "W",
+    "companyName" : "프로젝트 스테이크",
+    "companyType" : 3,
+    "companyLocation" : 3
+  } ],
+  "pageInfo" : {
+    "page" : 1,
+    "size" : 10,
+    "totalElements" : 3,
+    "totalPages" : 1
+  }
+}
+----
+
+|===
+|Path|Type|Description
+
+|`+data+`
+|`+Array+`
+|결과 데이터
+
+|`+data[].memberId+`
+|`+Number+`
+|회원 식별자
+
+|`+data[].name+`
+|`+String+`
+|이름
+
+|`+data[].password+`
+|`+String+`
+|비밀번호
+
+|`+data[].sex+`
+|`+String+`
+|성별
+
+|`+data[].companyName+`
+|`+String+`
+|회사이름
+
+|`+data[].companyType+`
+|`+Number+`
+|회사타입
+
+|`+data[].companyLocation+`
+|`+Number+`
+|회사위치
+
+|`+pageInfo+`
+|`+Object+`
+|페이지 정보
+
+|`+pageInfo.page+`
+|`+Number+`
+|페이지 번호
+
+|`+pageInfo.size+`
+|`+Number+`
+|페이지 사이즈
+
+|`+pageInfo.totalElements+`
+|`+Number+`
+|전체 건 수
+
+|`+pageInfo.totalPages+`
+|`+Number+`
+|전체 페이지 수
+
+|===
